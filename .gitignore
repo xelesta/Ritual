@@ -1,0 +1,25 @@
+.env*
+!.env.example
+.private/
+*.private.json
+*.sqlite*
+*.db*
+*.p8
+*.p12
+node_modules/
+dist/
+.DS_Store
+
+# Private encrypted profile transfers
+*.ritual
+
+# Archivos personales y firma local
+*.mobileprovision
+*.cer
+*.pem
+*.key
+*.ipa
+*.xcarchive/
+*.xcresult/
+guide-import.png
+*.heic

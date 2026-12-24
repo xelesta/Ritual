@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "",
+  "zone": "America/Mexico_City",
+  "level": 1,
+  "plans": [{
+    "id": "break",
+    "name": "Pausa",
+    "time": "10:00",
+    "days": [2, 5],
+    "photo": false,
+    "paused": false,
+    "steps": [{"name": "Descanso", "how": "Haz una pausa breve.", "days": [2, 5]}]
+  }]
+}

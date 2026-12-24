@@ -1,0 +1,91 @@
+name: Ritual
+options:
+  deploymentTarget:
+    iOS: '26.0'
+  developmentLanguage: es
+targets:
+  Ritual:
+    type: application
+    platform: iOS
+    sources: [Ritual, Shared]
+    dependencies:
+      - target: RitualWidget
+        embed: true
+    info:
+      path: Config/App.plist
+      properties:
+        NSSupportsLiveActivities: true
+        NSAlarmKitUsageDescription: Ritual puede sonar al terminar una pausa, lectura o sesión de enfoque que iniciaste, incluso en silencio o con Concentración.
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [ritual-local]
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        GlanceGroup: $(AppIdentifierPrefix)mx.xelesta.ritual.glance
+    entitlements:
+      path: Config/App.entitlements
+      properties:
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)
+          - $(AppIdentifierPrefix)mx.xelesta.ritual.glance
+    settings:
+      base:
+        SWIFT_VERSION: '5.0'
+        PRODUCT_BUNDLE_IDENTIFIER: mx.xelesta.ritual.native
+        PRODUCT_NAME: Ritual
+        TARGETED_DEVICE_FAMILY: '1'
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Ritual iOS
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Si eliges guardar tu casa, Ritual usa tu ubicación actual para avisarte al regresar.
+        INFOPLIST_KEY_NSCameraUsageDescription: Fotografía tus productos, registra una sesión o guarda fotos privadas de tu evolución.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 26
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  RitualWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: Config/Widget.plist
+      properties:
+        CFBundleDisplayName: Ritual
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        GlanceGroup: $(AppIdentifierPrefix)mx.xelesta.ritual.glance
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Config/Widget.entitlements
+      properties:
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)mx.xelesta.ritual.glance
+    settings:
+      base:
+        SWIFT_VERSION: '5.0'
+        PRODUCT_BUNDLE_IDENTIFIER: mx.xelesta.ritual.native.widget
+        TARGETED_DEVICE_FAMILY: '1'
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 26
+  RitualUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Ritual
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: mx.xelesta.ritual.native.uitests
+        SWIFT_VERSION: '5.0'
+schemes:
+  Ritual:
+    build:
+      targets:
+        Ritual: all
+        RitualUITests: [test]
+    test:
+      targets: [RitualUITests]
